@@ -1,0 +1,86 @@
+# Weekly Leave & Worklog Reconciliation Configuration
+
+# API Credentials
+jira:
+  server_url: "https://your-company.atlassian.net"
+  username: ""  # Set via environment variable JIRA_USERNAME
+  api_token: ""  # Set via environment variable JIRA_API_TOKEN
+
+google_calendar:
+  calendar_id: "your-team-calendar@your-company.com"
+  credentials_file: "google_credentials.json"  # Service account or OAuth credentials
+
+zoho:
+  base_url: "https://people.zoho.com/people/api"
+  auth_token: ""  # Set via environment variable ZOHO_AUTH_TOKEN
+  org_id: ""  # Set via environment variable ZOHO_ORG_ID
+
+# Team Configuration
+team_members:
+  - name: "Aparna"
+    email: "aparna@company.com"
+    jira_account_id: ""  # Optional, can be auto-resolved
+    variations: ["Aparna", "Aparna N.", "Aparna Nair"]
+  
+  - name: "Rohan"
+    email: "rohan@company.com"
+    jira_account_id: ""
+    variations: ["Rohan", "Rohan S.", "Rohan Singh"]
+  
+  - name: "Sneha"
+    email: "sneha@company.com"
+    jira_account_id: ""
+    variations: ["Sneha", "Sneha M.", "Sneha Mehta"]
+  
+  - name: "Rajesh"
+    email: "rajesh@company.com"
+    jira_account_id: ""
+    variations: ["Rajesh", "Rajesh K.", "Rajesh Kumar"]
+  
+  - name: "Priya"
+    email: "priya@company.com"
+    jira_account_id: ""
+    variations: ["Priya", "Priya R.", "Priya Reddy"]
+  
+  - name: "Arjun"
+    email: "arjun@company.com"
+    jira_account_id: ""
+    variations: ["Arjun", "Arjun P.", "Arjun Patel"]
+  
+  - name: "Kavya"
+    email: "kavya@company.com"
+    jira_account_id: ""
+    variations: ["Kavya", "Kavya T.", "Kavya Tiwari"]
+  
+  - name: "Vikram"
+    email: "vikram@company.com"
+    jira_account_id: ""
+    variations: ["Vikram", "Vikram A.", "Vikram Agarwal"]
+  
+  - name: "Neha"
+    email: "neha@company.com"
+    jira_account_id: ""
+    variations: ["Neha", "Neha J.", "Neha Joshi"]
+  
+  - name: "Karthik"
+    email: "karthik@company.com"
+    jira_account_id: ""
+    variations: ["Karthik", "Karthik V.", "Karthik Venkat"]
+
+# Report Configuration
+report:
+  timezone: "Asia/Kolkata"
+  work_days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+  minimum_work_hours: 6.0  # Expected minimum hours per day
+
+# Scheduling
+schedule:
+  run_time: "10:00"  # IST time for Monday morning runs
+  enabled: true
+
+# Output Configuration
+output:
+  format: "markdown"
+  include_summary: true
+  slack_webhook: ""  # Set via environment variable SLACK_WEBHOOK_URL
+  email_recipients: []  # List of email addresses for report distribution
